@@ -12,6 +12,7 @@ namespace vault
         ~Database();
 
         bool connect(const std::string& databasePath);
+        bool execute(const std::string& sql);
         void disconnect();
 
     private:

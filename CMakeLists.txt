@@ -11,6 +11,7 @@ find_package(SQLite3 REQUIRED)
 add_executable(vault
     src/main.cpp
     src/database/Database.cpp
+    src/database/SchemaManager.cpp
 )
 
 target_include_directories(vault PRIVATE
