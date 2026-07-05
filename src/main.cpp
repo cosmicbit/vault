@@ -5,12 +5,14 @@
 int main()
 {
     vault::Database database;
-    
-    if (database.connect("data/vault.db")){
-        std::cout << "Database connected.\n";
+
+    if (!database.connect("data/vault.db"))
+    {
+        std::cout << "Failed to connect.\n";
+        return 1;
     }
 
-    database.disconnect();
+    std::cout << "Connected successfully.\n";
 
     return 0;
 }

@@ -6,6 +6,8 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+find_package(SQLite3 REQUIRED)
+
 add_executable(vault
     src/main.cpp
     src/database/Database.cpp
@@ -13,4 +15,8 @@ add_executable(vault
 
 target_include_directories(vault PRIVATE
     include
+)
+
+target_link_libraries(vault PRIVATE
+    SQLite::SQLite3
 )
