@@ -1,7 +1,16 @@
 #include <iostream>
 
+#include "vault/database/Database.h"
+
 int main()
 {
-    std::cout << "Vault starting...\n";
+    vault::Database database;
+    
+    if (database.connect("data/vault.db")){
+        std::cout << "Database connected.\n";
+    }
+
+    database.disconnect();
+
     return 0;
 }
