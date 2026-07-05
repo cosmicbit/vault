@@ -1,0 +1,37 @@
+# Build directory
+build/
+
+# CMake generated files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# Executables
+vault
+vault.exe
+*.out
+
+# IDEs
+.vscode/
+.idea/
+*.code-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log
+
+# Testing
+Testing/
+
+# User data (don't commit personal documents)
+data/storage/*
+!data/storage/.gitkeep
+
+# Database (for now)
+data/vault.db
