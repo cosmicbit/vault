@@ -1,5 +1,7 @@
 #pragma once
 
+#include <filesystem>
+
 namespace vault
 {
     class Database;
@@ -13,5 +15,7 @@ namespace vault
 
     private:
         Database& m_database;
+        bool executeMigration(const std::filesystem::path& path);
+        bool executeMigrationsFromDirectory(const std::filesystem::path& path);
     };
 }

@@ -12,6 +12,7 @@ add_executable(vault
     src/main.cpp
     src/database/Database.cpp
     src/database/SchemaManager.cpp
+    src/utils/FileUtils.cpp
 )
 
 target_include_directories(vault PRIVATE
