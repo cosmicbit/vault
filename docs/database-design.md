@@ -21,11 +21,15 @@
 | ------ | ------------------- |
 | id     | INTEGER PRIMARY KEY |
 | name   | TEXT                |
+| role   | TEXT                |
+| created_at | TEXT            |
+| updated_at | TEXT            |
 
 ## PersonAlias
 
 | Column    | Type    |
 | --------- | ------- |
+| id        | INTEGER PRIMARY KEY |
 | person_id | INTEGER |
 | alias     | TEXT    |
 
@@ -39,7 +43,15 @@
 | person_id         | INTEGER             |
 | document_type_id  | INTEGER             |
 | original_filename | TEXT                |
-| stored_filename   | TEXT                |
+| storage_path      | TEXT                |
 | sha256            | TEXT UNIQUE         |
-| imported_at       | TEXT                |
+| created_at        | TEXT                |
+| updated_at        | TEXT                |
+| issue_date        | TEXT                |
+| expiry_date       | TEXT                |
+| status            | TEXT                |
+| version           | INTEGER             |
+| mime_type         | TEXT                |
+| file_size         | INTEGER             |
 | notes             | TEXT                |
+| deleted_at        | TEXT                |
