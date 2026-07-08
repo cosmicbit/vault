@@ -3,7 +3,7 @@
 #include <sqlite3.h>
 #include <string>
 
-namespace vault
+namespace vault::database
 {
     class Database
     {
@@ -14,6 +14,7 @@ namespace vault
         bool connect(const std::string& databasePath);
         bool execute(const std::string& sql);
         void disconnect();
+        sqlite3* connection() const { return m_db; }
 
     private:
         sqlite3* m_db = nullptr;

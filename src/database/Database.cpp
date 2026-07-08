@@ -1,7 +1,7 @@
 #include <iostream>
 #include "vault/database/Database.h"
 
-namespace vault
+namespace vault::database
 {
     Database::~Database()
     {

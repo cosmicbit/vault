@@ -6,7 +6,7 @@
 #include "vault/utils/FileUtils.h"
 
 namespace fs = std::filesystem;
-namespace vault
+namespace vault::database
 {
     SchemaManager::SchemaManager(Database& database)
         : m_database(database)

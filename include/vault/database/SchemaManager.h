@@ -2,7 +2,7 @@
 
 #include <filesystem>
 
-namespace vault
+namespace vault::database
 {
     class Database;
 
