@@ -8,17 +8,28 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 find_package(SQLite3 REQUIRED)
 
-add_executable(vault
-    src/main.cpp
+add_library(vault
     src/database/Database.cpp
     src/database/SchemaManager.cpp
+    src/database/Statement.cpp
+    src/people/PersonRepository.cpp
     src/utils/FileUtils.cpp
 )
 
-target_include_directories(vault PRIVATE
-    include
+add_executable(vault_cli
+    src/main.cpp
 )
 
-target_link_libraries(vault PRIVATE
-    SQLite::SQLite3
+target_link_libraries(vault_cli PRIVATE
+    vault
+)
+
+target_include_directories(vault
+    PUBLIC
+        include
+)
+
+target_link_libraries(vault
+    PRIVATE
+        SQLite::SQLite3
 )
