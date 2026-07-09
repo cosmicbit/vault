@@ -15,6 +15,8 @@ namespace vault::database
         bool execute(const std::string& sql);
         void disconnect();
         sqlite3* connection() const { return m_db; }
+        Statement prepareStatement(std::string_view sql);
+        int64_t lastInsertRowId() const;
 
     private:
         sqlite3* m_db = nullptr;

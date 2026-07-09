@@ -1,5 +1,6 @@
 #include <iostream>
 #include "vault/database/Database.h"
+#include "vault/database/Statement.h"
 
 namespace vault::database
 {
@@ -45,5 +46,24 @@ namespace vault::database
             sqlite3_close(m_db);
             m_db = nullptr;
         }
+    }
+
+    Statement Database::prepareStatement(std::string_view sql)
+    {
+        if (m_db == nullptr)
+        {
+            throw std::runtime_error("Database is not connected.");
+        }
+        return Statement(m_db, sql);
+    }
+
+    int64_t Database::lastInsertRowId() const
+    {
+        if (m_db == nullptr)
+        {
+            std::cerr << "Database is not connected.\n";
+            return -1;
+        }
+        return static_cast<int>(sqlite3_last_insert_rowid(m_db));
     }
 }
